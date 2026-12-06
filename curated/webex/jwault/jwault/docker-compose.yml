@@ -1,0 +1,10 @@
+services:
+  web:
+    build:
+      context: .
+    environment:
+      - FLAG=${FLAG:-nite{open_sesame}}
+      - VAULT_OPENS_AT=${VAULT_OPENS_AT:-}
+    ports:
+      - ${PORT:-3000}:3000
+    restart: unless-stopped

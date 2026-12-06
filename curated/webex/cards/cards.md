@@ -76,4 +76,4 @@ this is the win
 ![alt text](image-7.png)
 
 
-9/10 creativity, good challenge
+8/10 creativity, good challenge

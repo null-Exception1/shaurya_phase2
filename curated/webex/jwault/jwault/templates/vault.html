@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Vault - JWault{% endblock %}
+{% block nav %}<nav><a href="{{ url_for('logout') }}">Sign out</a></nav>{% endblock %}
+
+{% block content %}
+{% if opened %}
+  {% set eligibility = "Eligible" %}
+  {% set tone = "eligible" %}
+{% elif covers_open %}
+  {% set eligibility = "Not eligible" %}
+  {% set tone = "ineligible" %}
+{% else %}
+  {% set eligibility = "Expired" %}
+  {% set tone = "expired" %}
+{% endif %}
+
+<h1 class="state"><span>Vault status:</span> {% if opened %}Open{% else %}Sealed{% endif %}</h1>
+
+<dl class="rows">
+  <dt>User</dt><dd>{{ username }}</dd>
+  <dt>Access</dt><dd>{% if is_admin %}Admin{% else %}Guest{% endif %}</dd>
+  <dt>Eligibility</dt><dd class="{{ tone }}">{{ eligibility }}</dd>
+  <dt>Vault opens</dt><dd><time datetime="{{ opens_at_iso }}">{{ opens_at }}</time></dd>
+</dl>
+
+{% if opened %}
+<code class="code">{{ flag }}</code>
+{% endif %}
+{% endblock %}

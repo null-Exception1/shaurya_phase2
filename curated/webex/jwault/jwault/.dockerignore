@@ -1,0 +1,10 @@
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md
+.git/
+static/vault.key
+static/vault.schedule
+__pycache__/
+*.pyc
+.venv/
