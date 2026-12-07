@@ -1,0 +1,7 @@
+services:
+  dirty-laundry:
+    build: .
+    container_name: dirty-laundry
+    ports:
+      - "1337:1337"
+    restart: unless-stopped
